@@ -1,20 +1,32 @@
 import gspread
 from datetime import datetime
+import os
+import json
+from google.oauth2.service_account import Credentials
 
 
 # ---------------- CONNECT ----------------
 
-gc = gspread.service_account(
-    filename="service_account.json"
+creds_dict = json.loads(
+    os.environ["GOOGLE_CREDENTIALS"]
 )
 
+creds = Credentials.from_service_account_info(
+    creds_dict,
+    scopes=[
+        "https://www.googleapis.com/auth/spreadsheets",
+        "https://www.googleapis.com/auth/drive"
+    ]
+)
+
+gc = gspread.authorize(creds)
 sheet = gc.open(
-    "Task Tracker"
-).worksheet("Task")
+    "Daily Task Tracker"
+).worksheet("Tasks")
 
 users_sheet = gc.open(
-    "Task Tracker"
-).worksheet("User")
+    "Daily Task Tracker"
+).worksheet("Users")
 
 
 # ---------------- ADD TASK ----------------
