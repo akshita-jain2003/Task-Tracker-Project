@@ -21,12 +21,12 @@ creds = Credentials.from_service_account_info(
 
 gc = gspread.authorize(creds)
 sheet = gc.open(
-    "Daily Task Tracker"
-).worksheet("Tasks")
+    "Task Tracker"
+).worksheet("Task")
 
 users_sheet = gc.open(
-    "Daily Task Tracker"
-).worksheet("Users")
+    "Task Tracker"
+).worksheet("User")
 
 
 # ---------------- ADD TASK ----------------
