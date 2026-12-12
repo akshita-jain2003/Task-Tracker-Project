@@ -1,7 +1,5 @@
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
-import os
-import json
 
 from task_manager import (
     load_users,
@@ -18,12 +16,8 @@ SCOPES = [
     "https://www.googleapis.com/auth/chat.messages"
 ]
 
-creds_dict = json.loads(
-    os.environ["GOOGLE_CREDENTIALS"]
-)
-
-creds = service_account.Credentials.from_service_account_info(
-    creds_dict,
+creds = service_account.Credentials.from_service_account_file(
+    "service_account.json",
     scopes=SCOPES
 )
 

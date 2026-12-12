@@ -1,4 +1,0 @@
-**pycache**/
-*.pyc
-venv/
-service_account.json

@@ -3,7 +3,7 @@ import json
 import os
 
 client = Groq(
-    api_key= os.environ["your_API_key"]
+    api_key= "GROQ_API_KEY"
 )
 
 
